@@ -50,33 +50,10 @@ STM32-28BYJ48_YunTai/
 | `projects/experiments/gimbal-waveform-integration` | `云台整合示波器` | 在云台控制上叠加波形显示、编码器/ADC 观测 | 实验增强版 | 调试、观察波形、做控制验证 |
 | `references/2d-gimbal-laser-plotter-stm32` | `1.二自由度云台_激光笔绘图例程（STM32版本）` | 独立参考例程，不并入主开发线 | 参考资料 | 对照思路、借鉴结构 |
 
-## 原始目录映射
-
-| 原始目录名 | 整理后位置 | 说明 |
-| --- | --- | --- |
-| `P3-5.STM32+28BYJ48步进电机` | `projects/fundamentals/stepper-basic-28byj48` | 基础步进电机例程 |
-| `步进电机激光头` | 未单独保留 | 与副本存在分化，未作为最终保留版本 |
-| `步进电机激光头 - 副本` | `projects/laser-head/laser-head-k230-pid` | 选为保留版本，因主循环更接近 PID 闭环控制 |
-| `云台 初次走线` | `projects/gimbal-control/gimbal-initial-wiring` | 云台主线早期版 |
-| `云台 单定时器` | `projects/gimbal-control/gimbal-single-timer` | 云台主线中期版 |
-| `云台 准备多pid调整` | `projects/gimbal-control/gimbal-multi-pid-prep` | 云台主线调参准备版 |
-| `云台拟合曲线` | `projects/experiments/gimbal-curve-fitting` | 曲线拟合实验版 |
-| `云台整合示波器` | `projects/experiments/gimbal-waveform-integration` | 示波器/测量整合版 |
-| `云台` | 未作为独立工程保留 | 其中的 `拟合任意曲线.py` 已并入 `gimbal-curve-fitting/tools/` |
-| `1.二自由度云台_激光笔绘图例程（STM32版本）` | `references/2d-gimbal-laser-plotter-stm32` | 参考例程 |
-
-## 为什么这样整理
-
-- 这批工程本身就是“不同功能、不同阶段、不同实验方向”的分支，不适合强行合成单工程。
-- 多个 `云台` 目录服务的目标不同：有的是早期走线，有的是单定时器控制，有的是准备做更多 PID，有的是叠加调试与观测能力。
-- `步进电机激光头` 与其“副本”不完全相同。这里保留了更接近误差闭环控制的一份，并在表格里显式说明来源。
-- 顶层 `.zip/.rar` 只是本地备份包，不适合作为公开仓库内容。
 
 ## 主要硬件
 
-从工程注释和代码中已能确认或较高概率使用到的硬件包括：
-
-- STM32 主控板，主要为 STM32F10x 标准外设库工程
+- STM32 主控板，主要为 STM32F103c8t6 标准外设库工程
 - 28BYJ48 步进电机
 - 步进电机驱动板
 - 云台双轴机械结构
@@ -110,7 +87,7 @@ STM32-28BYJ48_YunTai/
 - 想看完整云台控制主线：优先看 `projects/gimbal-control/gimbal-single-timer`，再对照 `gimbal-initial-wiring` 和 `gimbal-multi-pid-prep`
 - 想做轨迹拟合或激光绘图：看 `projects/experiments/gimbal-curve-fitting`
 - 想做波形观测和调试：看 `projects/experiments/gimbal-waveform-integration`
-- 想参考其他人的实现结构：看 `references/2d-gimbal-laser-plotter-stm32`
+- 想参考标准例程的实现结构：看 `references/2d-gimbal-laser-plotter-stm32`
 
 ## 工程差异说明
 
@@ -143,35 +120,11 @@ STM32-28BYJ48_YunTai/
 - `gimbal-curve-fitting`：加入曲线拟合、路径点生成、视觉协同
 - `gimbal-waveform-integration`：加入波形显示与观测能力，更偏调试和测试
 
-## 保留与删除策略
 
-本仓库保留：
-
-- 可以作为独立入口打开的 `.uvprojx`
-- `User/`、`Hardware/`、`Library/`、`System/`、`Start/` 等源码结构
-- 与实验链路直接相关的辅助脚本
-
-本仓库删除：
-
-- `Objects/`
-- `Listings/`
-- `DebugConfig/`
-- `.uvoptx`
-- `.uvguix.*`
-- 顶层 `.zip/.rar` 本地备份包
 
 ## 已知限制
 
-- 工程之间没有统一 API 抽象，模块名相似不代表可直接互换
-- 某些工程明显处于实验或调参阶段，不代表最终定版
+- 某些工程处于实验或调参阶段，不代表最终定版
 - 部分接线说明仅存在于源码注释中，实际接线仍需结合你的硬件核对
 - 视觉侧脚本、K230 输出格式、串口协议需要与你自己的上位/视觉链路一致
 
-## License 建议
-
-如果你准备正式长期开源，建议你再补一个明确的 `LICENSE`。这类个人嵌入式实验工程常见选择是：
-
-- `MIT`
-- `BSD-3-Clause`
-
-在决定前，请先确认仓库里是否包含需要单独遵守分发条件的第三方代码或库文件。
