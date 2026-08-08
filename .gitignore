@@ -1,0 +1,25 @@
+# Keil MDK generated files
+*.uvoptx
+*.uvguix.*
+*.bak
+*.dep
+*.crf
+*.d
+*.o
+*.axf
+*.map
+*.htm
+*.lnp
+
+# Generated directories
+Objects/
+Listings/
+DebugConfig/
+RTE/
+__pycache__/
+
+# OS/editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+
