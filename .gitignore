@@ -1,6 +1,9 @@
 # Keil MDK generated files
 *.uvoptx
+*.uvopt
 *.uvguix.*
+*.uvgui.*
+*.saved_uv4
 *.bak
 *.dep
 *.crf
@@ -22,4 +25,3 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 .DS_Store
-
